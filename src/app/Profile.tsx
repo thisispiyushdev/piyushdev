@@ -33,6 +33,7 @@ import {
   Logo,
   SocialLinks,
 } from "../components/Brand";
+import Contributions from "../components/Contributions";
 import ContactForm from "../components/ContactForm";
 
 const tabs = ["About", "Projects", "Experience", "Skills", "Certifications"];
@@ -241,6 +242,7 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
                     </details>
                   </div>
                 </article>
+                <Contributions />
                 <Row title="Community & workshops" icon={<Users />}>
                   {paragraphs(data.community.slice(0, 3))}
                   <ul>
