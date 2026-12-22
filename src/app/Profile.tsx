@@ -1,0 +1,408 @@
+"use client";
+import { useState, useRef, type ReactNode } from "react";
+import Image from "next/image";
+import {
+  BadgeCheck,
+  Moon,
+  Sun,
+  Share,
+  Github,
+  Linkedin,
+  Mail,
+  FileText,
+  ArrowUpRight,
+  Pin,
+  X,
+  CodeXml,
+  GraduationCap,
+  Users,
+  Heart,
+  ChevronDown,
+  Check,
+} from "lucide-react";
+import photo from "../assets/piyush.png";
+import Link from "next/link";
+import { useEffect } from "react";
+import data from "../data/profile.json";
+import { projects } from "../data/portfolioProjects";
+import { certificationsData } from "../data/certificationsData";
+import {
+  Employer,
+  Credential,
+  SkillIcon,
+  Logo,
+  SocialLinks,
+} from "../components/Brand";
+import ContactForm from "../components/ContactForm";
+
+const tabs = ["About", "Projects", "Experience", "Skills", "Certifications"];
+const resume =
+  "https://drive.google.com/file/d/14hmvSPqzm7OmCn0xXable5qP9st8Q3_C/view";
+const filters = ["All", "Websites", "DevOps"];
+
+function Avatar({ small = false }) {
+  return (
+    <div className={small ? "avatar small" : "avatar"}>
+      <Image src={photo} alt={small ? "" : "Piyush"} width={320} priority />
+    </div>
+  );
+}
+function Name() {
+  return (
+    <strong>
+      Piyush <BadgeCheck className="verified" aria-hidden="true" />
+    </strong>
+  );
+}
+function tags(items: string[], skills = false) {
+  return (
+    <div className="tags">
+      {items.map((item) => (
+        <span key={item}>
+          {skills && <SkillIcon name={item} />}
+          {item}
+        </span>
+      ))}
+    </div>
+  );
+}
+function paragraphs(items: string[]) {
+  return items.map((line) => <p key={line}>{line}</p>);
+}
+function Row({
+  icon,
+  title,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <article>
+      <div className="icon">{icon}</div>
+      <div>
+        <h3>{title}</h3>
+        {children}
+      </div>
+    </article>
+  );
+}
+
+export default function Profile({ tab = "About" }: { tab?: string }) {
+  useEffect(() => {
+    const content = document.querySelector(".content");
+    if (content && content.getBoundingClientRect().top < 0)
+      content.scrollIntoView({ block: "start" });
+  }, [tab]);
+  useEffect(() => {
+    setDark(sessionStorage.getItem("theme") === "dark");
+  }, []);
+  const [filter, setFilter] = useState("All");
+  const [dark, setDark] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  async function share() {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt("Copy profile link", location.href);
+    }
+  }
+  return (
+    <div className={dark ? "theme dark" : "theme"}>
+      <main>
+        <div className="identity">
+          <header>
+            <CodeXml size={25} />
+            <b>Piyush</b>
+            <button
+              aria-label="Toggle dark mode"
+              aria-pressed={dark}
+              onClick={() => {
+                setDark(!dark);
+                sessionStorage.setItem("theme", dark ? "light" : "dark");
+              }}
+            >
+              {dark ? <Sun /> : <Moon />}
+            </button>
+            <button aria-label="Copy profile link" onClick={share}>
+              {copied ? (
+                <>
+                  <Check />
+                  <small role="status">Copied</small>
+                </>
+              ) : (
+                <Share />
+              )}
+            </button>
+          </header>
+          <div className="cover" />
+          <section>
+            <div className="actions">
+              <Avatar />
+              <a
+                className="circle"
+                aria-label="GitHub"
+                href="https://github.com/thisispiyushdev"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github />
+              </a>
+              <a
+                className="circle"
+                aria-label="LinkedIn"
+                href="https://www.linkedin.com/in/piyush-989a3a322"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Linkedin />
+              </a>
+              <button
+                className="primary"
+                onClick={() => dialog.current?.showModal()}
+              >
+                <Mail size={17} />
+                Contact me
+              </button>
+            </div>
+            <h1>
+              <Name />
+            </h1>
+            <div className="muted">@thisispiyushdev</div>
+            <p className="roles">
+              DevOps Engineer · Full Stack Developer · AI Developer · Technical
+              Trainer
+            </p>
+            <div>{data.intro[0]}</div>
+            <div className="meta">
+              <a href="https://www.nexviqa.in" target="_blank" rel="noreferrer">
+                <Logo name="nexviqa" />
+                Building Nexviqa
+              </a>
+              <a href={resume} target="_blank" rel="noreferrer">
+                <FileText />
+                View résumé
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
+            <div className="stats">
+              <Link href="/experience">
+                <b>1.5+</b> Years experience
+              </Link>
+              <Link href="/projects">Projects</Link>
+              <Link href="/certifications">Certifications</Link>
+            </div>
+          </section>
+        </div>
+        <div className="content">
+          <nav>
+            {tabs.map((t) => (
+              <Link
+                key={t}
+                aria-current={tab === t ? "page" : undefined}
+                href={t === "About" ? "/" : "/" + t.toLowerCase()}
+              >
+                <span>{t}</span>
+              </Link>
+            ))}
+          </nav>
+          <div
+            key={tab}
+            className={tab === "Projects" ? "feed project-grid" : "feed"}
+          >
+            {tab === "About" && (
+              <>
+                <aside>
+                  <Pin size={14} fill="currentColor" />
+                  Pinned
+                </aside>
+                <article className="post">
+                  <Avatar small />
+                  <div>
+                    <div className="by">
+                      <Name /> <span className="muted">@thisispiyushdev</span>
+                    </div>
+                    <h2>Hey, I’m Piyush 👋</h2>
+                    <p>
+                      I’m a software developer and DevOps engineer with 1.5+
+                      years of hands-on experience in full stack development,
+                      cloud computing, DevOps and AI-powered applications.
+                    </p>
+                    {paragraphs(data.intro.slice(2))}
+                    <details>
+                      <summary>
+                        More about me <ChevronDown size={16} />
+                      </summary>
+                      {paragraphs(data.about)}
+                    </details>
+                  </div>
+                </article>
+                <Row title="Community & workshops" icon={<Users />}>
+                  {paragraphs(data.community.slice(0, 3))}
+                  <ul>
+                    {data.community.slice(3, 7).map((line) => (
+                      <li key={line}>{line.slice(2)}</li>
+                    ))}
+                  </ul>
+                  {paragraphs(data.community.slice(7))}
+                </Row>
+                <Row title="Education" icon={<GraduationCap />}>
+                  {data.education.map(([school, ...lines]) => (
+                    <p key={school}>
+                      <b>{school}</b>
+                      <br />
+                      {lines.join(" · ")}
+                    </p>
+                  ))}
+                  <p>Class X · Kendriya Vidyalaya, Pitampura · 90%</p>
+                </Row>
+                <Row title="Personal interests" icon={<Heart />}>
+                  {tags(data.interests)}
+                </Row>
+                <Row title="Let’s connect" icon={<Mail />}>
+                  {paragraphs(data.connect)}
+                  <SocialLinks />
+                  <button
+                    className="primary"
+                    onClick={() => dialog.current?.showModal()}
+                  >
+                    Contact me
+                  </button>
+                </Row>
+              </>
+            )}
+            {tab === "Projects" && (
+              <>
+                <div
+                  className="filters"
+                  role="group"
+                  aria-label="Project category"
+                >
+                  {filters.map((name) => (
+                    <button
+                      key={name}
+                      aria-pressed={filter === name}
+                      onClick={() => setFilter(name)}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+                {projects
+                  .filter((p) => filter === "All" || p.category === filter)
+                  .map((p) => (
+                    <article key={p.title}>
+                      {p.image &&
+                        (typeof p.image === "string" ? (
+                          <Image
+                            src={p.image}
+                            alt={p.title + " preview"}
+                            className="preview"
+                            width={960}
+                            height={540}
+                            unoptimized
+                          />
+                        ) : (
+                          <Image
+                            className="preview"
+                            src={p.image}
+                            alt={p.title + " preview"}
+                            width={800}
+                          />
+                        ))}
+                      <div>
+                        <div className="project-meta">
+                          {p.category}
+                          {p.client && " · Nexviqa client project"}
+                          {p.ongoing && <b>In progress</b>}
+                          {p.planned && <b>Planned</b>}
+                        </div>
+                        <h3>{p.title}</h3>
+                        <p>
+                          {p.shortDescription} {p.fullDescription}
+                        </p>
+                        {tags(p.techStack)}
+
+                        {p.website && (
+                          <a target="_blank" rel="noreferrer" href={p.website}>
+                            Visit website <ArrowUpRight />
+                          </a>
+                        )}
+                        {p.githubLink && (
+                          <a
+                            target="_blank"
+                            rel="noreferrer"
+                            href={p.githubLink}
+                          >
+                            {p.githubLink.includes("github.com")
+                              ? "View on GitHub"
+                              : "Visit website"}
+                            <ArrowUpRight />
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+              </>
+            )}
+            {tab === "Experience" &&
+              data.experience.map(([role, company, ...lines]) => (
+                <Row
+                  key={company}
+                  title={role}
+                  icon={<Employer company={company} />}
+                >
+                  <div className="muted">{company}</div>
+                  <ul>
+                    {lines.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </Row>
+              ))}
+            {tab === "Skills" &&
+              data.skills.map(([title, ...items]) => (
+                <Row key={title} title={title} icon={<CodeXml />}>
+                  {tags(items, true)}
+                </Row>
+              ))}
+            {tab === "Certifications" &&
+              certificationsData.map((c) => (
+                <Row
+                  key={c.id}
+                  title={c.id === 5 ? "Programming in Python" : c.title}
+                  icon={<Credential id={c.id} />}
+                >
+                  <p>
+                    {c.id === 5
+                      ? "NPTEL, IIT Madras"
+                      : c.id === 3
+                        ? "Ducat India"
+                        : c.provider}{" "}
+                    · {c.year}
+                  </p>
+                  <a href={c.image.src} target="_blank" rel="noreferrer">
+                    View certificate <ArrowUpRight />
+                  </a>
+                </Row>
+              ))}
+          </div>
+        </div>
+        <dialog ref={dialog} aria-label="Contact Piyush">
+          <button
+            className="close"
+            aria-label="Close"
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+          </button>
+          <ContactForm onClose={() => dialog.current?.close()} />
+        </dialog>
+      </main>
+    </div>
+  );
+}

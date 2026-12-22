@@ -1,0 +1,44 @@
+import "./globals.css";
+import type { ReactNode } from "react";
+const title = "Piyush | DevOps Engineer, Full Stack & AI Developer";
+const description =
+  "Explore Piyush’s AWS, DevOps, full stack and AI projects, Nexviqa client websites, certifications and technical workshops.";
+export const metadata = {
+  title,
+  description,
+  authors: [{ name: "Piyush" }],
+  openGraph: { title, description, type: "profile" },
+  twitter: { card: "summary", title, description },
+};
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Piyush",
+  alternateName: "thisispiyushdev",
+  jobTitle: "DevOps Engineer",
+  knowsAbout: [
+    "AWS",
+    "Full Stack Development",
+    "DevOps",
+    "AI",
+    "Kubernetes",
+    "Technical Training",
+  ],
+  sameAs: [
+    "https://github.com/thisispiyushdev",
+    "https://www.linkedin.com/in/piyush-989a3a322",
+  ],
+};
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
+        {children}
+      </body>
+    </html>
+  );
+}

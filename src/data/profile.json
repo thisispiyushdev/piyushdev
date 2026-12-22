@@ -1,0 +1,176 @@
+{
+  "intro": [
+    "Building scalable applications, automating infrastructure and exploring the future of AI.",
+    "I'm Piyush, a passionate Software Developer and DevOps Engineer with 1.5+ years of hands-on experience in Full Stack Development, Cloud Computing, DevOps and AI-powered applications.",
+    "I specialize in developing modern web applications, designing scalable backend systems, managing AWS infrastructure and implementing automated CI/CD pipelines.",
+    "Beyond technology, I'm actively involved in technical communities, knowledge sharing and workshops. I'm also building Nexviqa, an independent technology initiative focused on developing innovative digital solutions."
+  ],
+  "about": [
+    "I'm Piyush, a developer passionate about building technology-driven solutions and exploring emerging technologies.",
+    "My professional journey includes working across Full Stack Development, Cloud Computing, DevOps Engineering and Artificial Intelligence.",
+    "I have practical experience developing MERN stack applications, building RESTful APIs, managing databases, deploying applications on AWS and implementing DevOps practices using Docker, Kubernetes, Terraform and CI/CD pipelines.",
+    "Apart from professional development, I actively participate in technical communities and educational initiatives. Through my association with Samikaran, I have contributed to community activities and technical workshops focused on Full Stack Development and AI Development.",
+    "I'm also building Nexviqa, my independent technology initiative, where I'm exploring product development, modern software architecture and AI integration.",
+    "I believe in continuous learning, practical implementation and sharing knowledge with others."
+  ],
+  "experience": [
+    [
+      "Associate DevOps Engineer",
+      "Nexxtechs Pvt. Limited | April 2026 – January 2027",
+      "Worked with AWS cloud infrastructure and deployment environments.",
+      "Managed CI/CD pipelines using GitHub Actions and Jenkins.",
+      "Worked with Docker, Kubernetes and infrastructure automation.",
+      "Contributed to full-stack development and production deployments.",
+      "Focused on application scalability, reliability and deployment efficiency."
+    ],
+    [
+      "Founder & Full Stack Developer",
+      "Nexviqa | Currently building",
+      "Full Stack Developer at Nexviqa AI IT Solution from April 2025 to April 2026. Built scalable MERN stack applications.",
+      "Designed and implemented RESTful APIs and backend services.",
+      "Worked on cloud deployments, server management and performance optimization.",
+      "Building an independent technology initiative.",
+      "Exploring AI integration and automation."
+    ],
+    [
+      "Web Developer",
+      "CyberHooks | 1 Year",
+      "Worked on frontend and backend web development.",
+      "Developed responsive and user-friendly web interfaces.",
+      "Implemented application functionality and website features.",
+      "Contributed to website maintenance and optimization."
+    ],
+    [
+      "Website Developer Intern",
+      "Samikaran India | February 2026 – May 2026",
+      "Developed and maintained NGO websites using the MERN stack.",
+      "Worked with MongoDB database management.",
+      "Implemented payment integration and SEO optimization.",
+      "Developed modern and responsive website interfaces."
+    ],
+    [
+      "C++ / Java Language Trainee",
+      "S Tech Institute | March 2025 – June 2025",
+      "Conducted hands-on Java and C++ sessions, developed teaching materials and mentored students on coding projects."
+    ]
+  ],
+  "skills": [
+    [
+      "Programming Languages",
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Java",
+      "SQL"
+    ],
+    [
+      "Frontend Development",
+      "React.js",
+      "Next.js",
+      "Redux",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3"
+    ],
+    [
+      "Backend Development",
+      "Node.js",
+      "Express.js",
+      "RESTful APIs",
+      "JWT Authentication",
+      "Socket.io",
+      "JSP & Servlets"
+    ],
+    ["Databases", "MongoDB", "PostgreSQL", "DynamoDB", "Redis"],
+    [
+      "Cloud & DevOps",
+      "AWS",
+      "Docker",
+      "Docker Compose",
+      "Kubernetes",
+      "Terraform",
+      "Jenkins",
+      "GitHub Actions",
+      "CI/CD Pipelines",
+      "Linux",
+      "Git & GitHub"
+    ],
+    [
+      "AI & Machine Learning",
+      "OpenAI API",
+      "LangChain",
+      "TensorFlow",
+      "Vector Databases",
+      "AI-powered Application Development"
+    ],
+    ["Development Tools", "Postman", "VS Code", "Git", "GitHub", "Linux"]
+  ],
+  "projects": [
+    [
+      "Aura AI Realtime Platform",
+      "MERN Stack | Redis | JWT | Vector Database | OpenAI API | LangChain",
+      "Developed an AI-powered MERN platform.",
+      "Integrated AI research APIs and vector database memory.",
+      "Implemented JWT authentication and Redis caching.",
+      "Designed scalable backend architecture for cloud deployment."
+    ],
+    [
+      "AWS Serverless Crypto Price Monitoring System",
+      "AWS Lambda | DynamoDB | API Gateway | EventBridge | SNS",
+      "Built a serverless monitoring application.",
+      "Implemented automated scheduling using EventBridge.",
+      "Developed real-time cryptocurrency price alerts using SNS.",
+      "Integrated secure REST APIs."
+    ],
+    [
+      "Architect Scalable Applications with Docker & Kubernetes",
+      "Docker | Kubernetes | GitHub Actions | MERN",
+      "Containerized a multi-service MERN application.",
+      "Implemented Kubernetes deployment and horizontal pod autoscaling.",
+      "Configured load balancing and rolling updates.",
+      "Automated deployments using GitHub Actions."
+    ],
+    [
+      "AI Mood Listener Web App",
+      "TensorFlow | Face API | Full Stack Development",
+      "Developed an application to detect emotions using real-time camera input.",
+      "Implemented emotion-based music recommendations.",
+      "Integrated machine learning functionality with a full-stack application."
+    ]
+  ],
+  "community": [
+    "I actively participate in technical communities, educational initiatives and knowledge-sharing activities.",
+    "Associated with Samikaran through community engagement, technical initiatives and educational activities.",
+    "Conducted technical learning sessions and workshops covering:",
+    "- Full Stack Web Development",
+    "- Artificial Intelligence Development",
+    "- Modern Web Technologies",
+    "- Practical Software Development",
+    "My focus is on helping learners understand technology through practical demonstrations, real-world examples and hands-on implementation."
+  ],
+  "education": [
+    [
+      "Greater Noida Institute of Technology",
+      "B.Tech — Computer Science Engineering",
+      "Affiliated with GGSIPU | CGPA: 9.0"
+    ],
+    [
+      "Kendriya Vidyalaya, Pitampura, Delhi",
+      "Class XII — PCM",
+      "Percentage: 87%"
+    ]
+  ],
+  "interests": [
+    "Cloud Computing and AWS Architecture",
+    "DevOps and Automation",
+    "Artificial Intelligence and Machine Learning",
+    "Full Stack Application Development",
+    "Open Source and Developer Communities",
+    "Technical Mentoring and Knowledge Sharing"
+  ],
+  "connect": [
+    "I'm always interested in connecting with developers, technology enthusiasts, communities and people building innovative solutions.",
+    "Whether it's a development project, cloud architecture, AI initiative or technical collaboration, I'm always open to exploring new opportunities.",
+    "Always Building. Always Learning. Always Exploring."
+  ]
+}
