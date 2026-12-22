@@ -10,6 +10,7 @@ import {
   Linkedin,
   Mail,
   FileText,
+  Download,
   ArrowUpRight,
   Pin,
   X,
@@ -35,11 +36,11 @@ import {
 } from "../components/Brand";
 import Contributions from "../components/Contributions";
 import { whatsappUrl } from "../lib/whatsapp";
+import { resumeDownloadUrl, resumeViewUrl } from "../lib/resume";
 import ContactForm from "../components/ContactForm";
+import SiteFooter from "../components/SiteFooter";
 
 const tabs = ["About", "Projects", "Experience", "Skills", "Certifications"];
-const resume =
-  "https://drive.google.com/file/d/14hmvSPqzm7OmCn0xXable5qP9st8Q3_C/view";
 const filters = ["All", "Websites", "DevOps"];
 
 function Avatar({ small = false }) {
@@ -118,32 +119,47 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
       <main>
         <div className="identity">
           <header>
-            <CodeXml size={25} />
-            <b>Piyush</b>
+            <Link href="/" className="brand-home" aria-label="Piyush home">
+              <CodeXml size={24} aria-hidden="true" />
+              <b>Piyush</b>
+            </Link>
+            <a
+              className="header-resume"
+              href={resumeDownloadUrl}
+              download="Piyush-Resume.pdf"
+              rel="noopener noreferrer"
+              aria-label="Download resume (PDF)"
+              title="Download resume (PDF)"
+            >
+              <Download size={15} aria-hidden="true" />
+              <span>Resume</span>
+            </a>
             <button
               aria-label="Toggle dark mode"
               aria-pressed={dark}
               onClick={() => {
                 setDark(!dark);
                 const theme = dark ? "light" : "dark";
-                  document.documentElement.dataset.theme = theme;
-                  try {
-                    localStorage.setItem("portfolio-theme", theme);
-                  } catch {
-                    // The toggle still works when browser storage is disabled.
-                  }
+                document.documentElement.dataset.theme = theme;
+                try {
+                  localStorage.setItem("portfolio-theme", theme);
+                } catch {
+                  // The toggle still works when browser storage is disabled.
+                }
               }}
             >
               {dark ? <Sun /> : <Moon />}
             </button>
-            <button aria-label="Copy profile link" onClick={share}>
-              {copied ? (
-                <>
-                  <Check />
-                  <small role="status">Copied</small>
-                </>
-              ) : (
-                <Share />
+            <button
+              className="share-btn"
+              aria-label="Copy profile link"
+              onClick={share}
+            >
+              {copied ? <Check /> : <Share />}
+              {copied && (
+                <small className="copied-tip" role="status">
+                  Copied
+                </small>
               )}
             </button>
           </header>
@@ -191,7 +207,7 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
                 <Logo name="nexviqa" />
                 Building Nexviqa
               </a>
-              <a href={resume} target="_blank" rel="noreferrer">
+              <a href={resumeViewUrl} target="_blank" rel="noreferrer">
                 <FileText />
                 View résumé
                 <ArrowUpRight size={14} />
@@ -400,7 +416,13 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
               ))}
           </div>
         </div>
-        <dialog ref={dialog} aria-label="Contact Piyush">
+        <dialog
+          ref={dialog}
+          aria-label="Contact Piyush"
+          onClick={(e) => {
+            if (e.target === dialog.current) dialog.current?.close();
+          }}
+        >
           <button
             className="close"
             aria-label="Close"
@@ -411,6 +433,7 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
           <ContactForm />
         </dialog>
       </main>
+      <SiteFooter tab={tab} onContact={() => dialog.current?.showModal()} />
       <div className="quick-contact" role="group" aria-label="Quick contact">
         <a href="mailto:piyush2005mh@gmail.com" aria-label="Email Piyush" title="Email Piyush">
           <Mail size={22} aria-hidden="true" />
