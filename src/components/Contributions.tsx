@@ -40,38 +40,64 @@ function valid(days: Day[]) {
 }
 
 export default function Contributions() {
-  const [days, setDays] = useState<Day[]>(saved);
+  const [year, setYear] = useState("last");
+  const [current, setCurrent] = useState(
+    new Date(saved[saved.length - 1].date).getUTCFullYear(),
+  );
+  const [data, setData] = useState<Record<string, Day[]>>({ last: saved });
+  const [failed, setFailed] = useState(false);
+  const days = data[year] || [];
   const [selected, select] = useState<Day | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const controller = new AbortController();
-    fetch(
-      "https://github-contributions-api.jogruber.de/v4/thisispiyushdev?y=last",
-      {
-        signal: controller.signal,
-      },
-    )
-      .then(async (response) => {
-        if (!response.ok) return;
-        const { contributions } = await response.json();
-        if (
-          valid(contributions) &&
-          contributions.at(-1).date >= saved[saved.length - 1].date
-        ) {
-          setDays(contributions);
-          select(null);
+    let busy = false;
+    async function update() {
+      if (busy || document.hidden) return;
+      busy = true;
+      setCurrent(new Date().getUTCFullYear());
+      for (const url of [
+        "/api/github?year=" + year,
+        "https://github-contributions-api.jogruber.de/v4/thisispiyushdev?y=" +
+          year,
+      ]) {
+        try {
+          const res = await fetch(url, {
+            signal: AbortSignal.any([
+              controller.signal,
+              AbortSignal.timeout(10000),
+            ]),
+          });
+          if (!res.ok) continue;
+          const { contributions } = await res.json();
+          if (!valid(contributions) || controller.signal.aborted) continue;
+          setData((previous) => ({ ...previous, [year]: contributions }));
+          setFailed(false);
+          busy = false;
+          return;
+        } catch {
+          if (controller.signal.aborted) return;
         }
-      })
-      .catch(() => {
-        /* Keep the dated snapshot if offline. */
-      });
-    return () => controller.abort();
-  }, []);
+      }
+      setFailed(true);
+      busy = false;
+    }
+    update();
+    const timer = setInterval(update, 300000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+      controller.abort();
+    };
+  }, [year]);
   useEffect(() => {
-    if (scroll.current) scroll.current.scrollLeft = scroll.current.scrollWidth;
-  }, [days.length]);
+    if (scroll.current)
+      scroll.current.scrollLeft =
+        year === "last" ? scroll.current.scrollWidth : 0;
+  }, [days.length, year]);
 
-  const offset = new Date(days[0].date).getUTCDay();
+  const offset = days.length ? new Date(days[0].date).getUTCDay() : 0;
   const weeks = Math.ceil((days.length + offset) / 7);
   const total = days.reduce((sum, d) => sum + d.count, 0);
   const last = days[days.length - 1];
@@ -89,70 +115,136 @@ export default function Contributions() {
       >
         <Github size={20} /> GitHub contributions <ArrowUpRight size={16} />
       </a>
-      <p>
-        <b>{total.toLocaleString("en")}</b> contributions in the last year
-      </p>
-      <div
-        className="calendar-scroll"
-        ref={scroll}
-        tabIndex={0}
-        role="region"
-        aria-label="Contribution calendar. Scroll to see earlier dates."
-      >
-        <div
-          className="calendar"
-          style={{ gridTemplateColumns: "repeat(" + weeks + ", 1fr)" }}
-          onMouseLeave={() => select(null)}
-        >
-          {days.map((day, i) => {
-            const date = new Date(day.date);
-            const column = Math.floor((i + offset) / 7) + 1;
-            const row = date.getUTCDay() + 2;
-            return (
-              <div key={day.date} style={{ gridColumn: column, gridRow: row }}>
-                {row === 2 && date.getUTCDate() <= 7 && column <= weeks - 2 && (
-                  <span>{month.format(date)}</span>
-                )}
+      <div className="activity-layout">
+        <div className="activity-main">
+          {days.length === 0 ? (
+            <p role="status">
+              {failed
+                ? "Activity unavailable. View on GitHub."
+                : "Loading contributions…"}
+            </p>
+          ) : (
+            <>
+              {" "}
+              <p>
+                <b>{total.toLocaleString("en")}</b> contributions in{" "}
+                {year === "last" ? "the last year" : year}
+              </p>
+              <div
+                className="calendar-scroll"
+                ref={scroll}
+                tabIndex={0}
+                role="region"
+                aria-label="Contribution calendar. Scroll to see earlier dates."
+              >
                 <div
-                  className="heat"
-                  data-level={day.level}
-                  title={label(day)}
-                  onMouseEnter={() => select(day)}
-                  onClick={() => select(day)}
-                />
+                  className="calendar"
+                  style={{
+                    gridTemplateColumns:
+                      "32px repeat(" + weeks + ", minmax(0,1fr))",
+                  }}
+                  onMouseLeave={() => select(null)}
+                >
+                  {["Mon", "Wed", "Fri"].map((day, i) => (
+                    <small
+                      key={day}
+                      style={{ gridColumn: 1, gridRow: 3 + i * 2 }}
+                    >
+                      {day}
+                    </small>
+                  ))}
+                  {days.map((day, i) => {
+                    const date = new Date(day.date);
+                    const column = Math.floor((i + offset) / 7) + 1;
+                    const row = date.getUTCDay() + 2;
+                    return (
+                      <div
+                        key={day.date}
+                        style={{ gridColumn: column + 1, gridRow: row }}
+                      >
+                        {(date.getUTCDate() === 1 ||
+                          (i === 0 && date.getUTCDate() >= 15)) &&
+                          column <= weeks - 2 && (
+                            <span
+                              style={{
+                                bottom:
+                                  "calc(" +
+                                  (row - 1) * 100 +
+                                  "% + " +
+                                  ((row - 2) * 3 + 4) +
+                                  "px)",
+                              }}
+                            >
+                              {month.format(date)}
+                            </span>
+                          )}
+                        <div
+                          className="heat"
+                          data-level={day.level}
+                          title={label(day)}
+                          onMouseEnter={() => select(day)}
+                          onClick={() => select(day)}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
+              <div className="activity-caption">
+                <span>
+                  {selected
+                    ? label(selected)
+                    : (failed ? "Saved data through " : "Through ") +
+                      full.format(new Date(last.date))}
+                </span>
+                <span className="legend">
+                  Less
+                  {[0, 1, 2, 3, 4].map((n) => (
+                    <i key={n} className="heat" data-level={n} />
+                  ))}
+                  More
+                </span>
+              </div>
+              <details>
+                <summary>Monthly totals</summary>
+                {Object.entries(
+                  days.reduce<Record<string, number>>((s, d) => {
+                    const key = d.date.slice(0, 7);
+                    s[key] = (s[key] || 0) + d.count;
+                    return s;
+                  }, {}),
+                ).map(([key, count]) => (
+                  <div key={key}>
+                    {key} · {count}
+                  </div>
+                ))}
+              </details>
+            </>
+          )}
+        </div>
+        <div
+          className="activity-years"
+          role="group"
+          aria-label="Contribution year"
+        >
+          {Array.from({ length: current - 2023 }, (_, i) => {
+            const id = i === 0 ? "last" : String(current - i);
+            return (
+              <button
+                key={id}
+                aria-pressed={year === id}
+                onClick={() => {
+                  setFailed(false);
+                  select(null);
+                  setYear(id);
+                }}
+              >
+                {current - i}
+              </button>
             );
           })}
         </div>
       </div>
-      <div className="activity-caption">
-        <span>
-          {selected
-            ? label(selected)
-            : "Through " + full.format(new Date(last.date))}
-        </span>
-        <span className="legend">
-          Less
-          {[0, 1, 2, 3, 4].map((n) => (
-            <i key={n} className="heat" data-level={n} />
-          ))}
-          More
-        </span>
-      </div>
-      <details>
-        <summary>Monthly totals</summary>
-        {Object.entries(
-          days.reduce<Record<string, number>>((s, d) => {
-            const key = d.date.slice(0, 7);
-            s[key] = (s[key] || 0) + d.count;
-            return s;
-          }, {}),
-        ).map(([key, count]) => (
-          <div key={key}>
-            {key} · {count}
-          </div>
-        ))}
-      </details>
     </article>
   );
 }

@@ -859,3 +859,51 @@ form small {
 .activity summary {
   display: list-item;
 }
+.activity-layout {
+  display: flex;
+  gap: 14px;
+  margin-top: 13px;
+}
+.activity-main {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.activity-main p {
+  margin-top: 0;
+  color: var(--ink);
+}
+.activity-years {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.activity-years button {
+  padding: 8px 15px;
+  font-size: 14px;
+  border-radius: 7px;
+}
+.activity-years button[aria-pressed="true"] {
+  background: #1969db;
+  color: white;
+}
+.calendar {
+  min-width: 585px;
+}
+.calendar small {
+  font-size: 11px;
+  align-self: center;
+  line-height: 0;
+  color: var(--sub);
+}
+@media (max-width: 1130px) {
+  .activity-layout {
+    flex-direction: column-reverse;
+  }
+  .activity-years {
+    flex-direction: row;
+    overflow: auto;
+  }
+}

@@ -14,7 +14,7 @@
   "assets": {
     "directory": "./.pages-build/out",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/contact", "/googlea041608545027eec.html"],
+    "run_worker_first": ["/api/contact", "/api/github", "/googlea041608545027eec.html"],
     "not_found_handling": "404-page"
   }
 }

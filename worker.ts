@@ -1,3 +1,4 @@
+import { githubCalendar } from "./src/lib/github";
 import { sendContact, type MailEnv } from "./src/lib/contact";
 
 type Env = MailEnv & { ASSETS: { fetch(request: Request): Promise<Response> } };
@@ -5,6 +6,7 @@ type Env = MailEnv & { ASSETS: { fetch(request: Request): Promise<Response> } };
 export default {
   async fetch(request: Request, env: Env) {
     const path = new URL(request.url).pathname;
+    if (path === "/api/github" && request.method === "GET") return githubCalendar(request);
     // Serve the exact Search Console verification URL before clean-URL redirects.
     if (path === "/googlea041608545027eec.html" && ["GET", "HEAD"].includes(request.method)) {
       return new Response(request.method === "HEAD" ? null : "google-site-verification: googlea041608545027eec.html", {
