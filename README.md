@@ -21,7 +21,7 @@ Use Node 22.20.0 and run `npm ci`, then `npm run dev`. For email, copy `.env.exa
 | EMAILJS_PRIVATE_KEY | Current EmailJS private key |
 
 5. In EmailJS, allow server requests under Account → Security. Use a fixed recipient and the default From Email. Set From Name to `{{user_name}}`, Reply To to `{{user_email}}` and subject to `Portfolio inquiry — {{subject}}`. Paste [the template](templates/emailjs-contact.html) in the HTML editor. Rotate any previously exposed credentials.
-6. Optionally set `NEXT_PUBLIC_WHATSAPP_NUMBER` as a public build variable with country code and digits only. Leave it unset to hide the WhatsApp button.
+6. Optionally set `NEXT_PUBLIC_WHATSAPP_NUMBER` as a public build variable with country code and digits only. When unset, the portfolio uses the public WhatsApp destination in ContactForm. A submission opens a draft with only the subject and message. The visitor must confirm in WhatsApp.
 7. Visit the assigned workers.dev URL, refresh /projects and test the contact form. A 503 indicates missing secrets. If the Function logs an EmailJS 403, verify server API access and the key pair. An EmailJS success response indicates acceptance, not guaranteed inbox delivery.
 8. To connect a domain, add it in the Worker's Settings → Domains & Routes and follow the DNS instructions.
 

@@ -1,76 +1,70 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { SocialLinks } from "./Brand";
+import { useState, type FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
+import { SocialLinks } from "./Brand";
 
-const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/^\+/, "");
-const hasWhatsApp = whatsapp && /^[1-9]\d{7,14}$/.test(whatsapp);
-const errors: Record<number, string> = {
-  400: "Check your email address and fill in every field.",
-  403: "Please reopen the portfolio in a new tab and try again.",
-  429: "Please wait a moment before sending again.",
-  503: "Email is not configured yet. Please use another contact option.",
-  504: "Delivery timed out. Your message may still arrive.",
-};
+const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/^\+/, "");
+const destination = number && /^[1-9]\d{7,14}$/.test(number) ? number : "918799702542";
 
-interface ContactFormProps {
-  onClose: () => void;
+function openWhatsApp(form: HTMLFormElement) {
+  const fields = new FormData(form);
+  const draft = ["subject", "message"]
+    .map(key => String(fields.get(key) ?? "").trim())
+    .filter(Boolean)
+    .join("\n\n");
+  const url = new URL("https://wa.me/" + destination);
+  if (draft) url.searchParams.set("text", draft);
+  window.open(url.href, "_blank", "noopener,noreferrer");
 }
 
-export default function ContactForm({ onClose }: ContactFormProps) {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
-  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(
-    null,
-  );
+export default function ContactForm({ onClose }: { onClose?: () => void }) {
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
 
-  const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!formRef.current) return;
-
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    const form = formRef.current;
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+    // Open during the user's click so the browser does not block it after fetch.
+    openWhatsApp(form);
+    setSending(true);
+    setStatus("");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body,
+        keepalive: true,
       });
-      if (!response.ok || !(await response.json()).ok) {
-        setError(errors[response.status] ?? "Email delivery failed. Your draft is still here.");
-        setSubmitStatus("error");
-        return;
+      if (response.ok && (await response.json()).ok) {
+        setStatus("Email accepted. Tap Send in WhatsApp to send your chat message.");
+      } else if (response.status === 429) {
+        setStatus("Please wait before retrying email. You can still send via WhatsApp.");
+      } else {
+        setStatus("Email unavailable. Tap Send in WhatsApp or reopen the chat below.");
       }
-      form.reset();
-      setSubmitStatus("success");
-      setTimeout(() => {
-        setSubmitStatus(null);
-        onClose();
-      }, 2000);
     } catch {
-      setError("Couldn’t reach the mail service. Check your connection and try again.");
-      setSubmitStatus("error");
+      setStatus("Couldn’t confirm email delivery. You can still send via WhatsApp.");
     } finally {
-      setIsSubmitting(false);
+      setSending(false);
     }
-  };
+  }
 
   return (
-    <form ref={formRef} onSubmit={sendEmail}>
+    <form onSubmit={submit} onChange={() => setStatus("")}>
       <h2>Get in touch</h2>
+      {onClose && <button type="button" onClick={onClose}>Close</button>}
       <SocialLinks />
       <p>Have a project in mind or want to collaborate?</p>
       <label>
         Name
-        <input name="user_name" maxLength={100} required />
+        <input name="user_name" autoComplete="name" maxLength={100} required />
       </label>
       <label>
         Email
-        <input type="email" name="user_email" maxLength={254} required />
+        <input type="email" name="user_email" autoComplete="email" maxLength={254} required />
       </label>
       <label>
         Subject
@@ -80,40 +74,19 @@ export default function ContactForm({ onClose }: ContactFormProps) {
         Message
         <textarea name="message" maxLength={5000} rows={4} required />
       </label>
+      <p className="contact-note">
+        Send message submits this form by email and opens WhatsApp with your subject and message. Review the draft and tap Send in WhatsApp.
+      </p>
+      {status && <p role="status">{status}</p>}
       <div className="contact-actions">
-      <button
-        className="primary"
-        disabled={isSubmitting || submitStatus === "success"}
-      >
-        {isSubmitting
-          ? "Sending…"
-          : submitStatus === "success"
-            ? "Message sent"
-            : "Send message"}
-      </button>
-      {hasWhatsApp && (
-        <button
-          type="button"
-          className="whatsapp"
-          onClick={() => {
-            const fields = new FormData(formRef.current!);
-            const text = ["subject", "message"]
-              .map(name => String(fields.get(name) ?? "").trim())
-              .filter(Boolean).join("\n\n");
-            window.open("https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(text),
-              "_blank", "noopener,noreferrer");
-          }}
-        >
-          <MessageCircle /> Open WhatsApp
+        <button type="submit" className="primary" disabled={sending}>
+          {sending ? "Sending email…" : "Send message"}
         </button>
-      )}
+        <button type="button" className="whatsapp"
+          onClick={event => openWhatsApp(event.currentTarget.form!)}>
+          <MessageCircle /> WhatsApp only
+        </button>
       </div>
-      {hasWhatsApp && <small>Review your subject and message in WhatsApp, then tap Send.</small>}
-      {submitStatus === "error" && (
-        <p role="alert">
-          {error}
-        </p>
-      )}
     </form>
   );
 }

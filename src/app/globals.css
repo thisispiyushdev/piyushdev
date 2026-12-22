@@ -759,7 +759,8 @@ nav a:hover {
 .whatsapp:hover {
   background: #c8f2db;
 }
-form small {
+form .contact-note, form [role="status"] {
+  font-size: 13px;
   color: var(--sub);
 }
 .activity {

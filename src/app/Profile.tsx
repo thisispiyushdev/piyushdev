@@ -408,7 +408,7 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
           >
             <X />
           </button>
-          <ContactForm onClose={() => dialog.current?.close()} />
+          <ContactForm />
         </dialog>
       </main>
     </div>
