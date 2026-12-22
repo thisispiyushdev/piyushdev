@@ -1,3 +1,4 @@
+import { pageMetadata } from "../seo";
 import { notFound } from "next/navigation";
 import Profile from "../Profile";
 
@@ -32,11 +33,7 @@ async function pageInfo({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const [name, description] = await pageInfo(props);
   const title = name + " | Piyush – DevOps & Full Stack Developer";
-  return {
-    title,
-    description,
-    openGraph: { title, description, type: "website" },
-  };
+  return pageMetadata("/" + (await props.params).section, title, description);
 }
 export default async function Section(props: Props) {
   const [tab] = await pageInfo(props);

@@ -1,19 +1,22 @@
+import { pageMetadata, photoUrl, site } from "./seo";
 import "./globals.css";
 import type { ReactNode } from "react";
 const title = "Piyush | DevOps Engineer, Full Stack & AI Developer";
 const description =
   "Explore Piyush’s AWS, DevOps, full stack and AI projects, Nexviqa client websites, certifications and technical workshops.";
 export const metadata = {
-  title,
-  description,
-  authors: [{ name: "Piyush" }],
-  openGraph: { title, description, type: "profile" },
-  twitter: { card: "summary", title, description },
+  ...pageMetadata("/", title, description),
+  metadataBase: new URL(site),
+  authors: [{ name: "Piyush", url: site }],
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Piyush",
+  url: site + "/",
+  image: photoUrl,
+  "@id": site + "/#piyush",
   alternateName: "thisispiyushdev",
   jobTitle: "DevOps Engineer",
   knowsAbout: [

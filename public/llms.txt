@@ -1,0 +1,17 @@
+# Piyush — DevOps Engineer, Full Stack Developer and AI Developer
+
+> Piyush builds web applications, automates AWS deployments and teaches software development. He is building Nexviqa, an independent technology initiative.
+
+## Portfolio
+
+- [About Piyush](https://www.piyushdev.space/): Background, education, workshops and contact options.
+- [Projects](https://www.piyushdev.space/projects): Client websites, AI tools, AWS infrastructure and Kubernetes projects. Projects marked Planned or In progress are not completed work.
+- [Experience](https://www.piyushdev.space/experience): Roles at Nexxtechs, Nexviqa, CyberHooks, Samikaran India and S Tech.
+- [Skills](https://www.piyushdev.space/skills): Languages, frontend, backend, databases, cloud infrastructure, DevOps and machine learning.
+- [Certifications](https://www.piyushdev.space/certifications): AWS, Oracle Cloud, Python, DevOps and full stack credentials.
+
+## Optional
+
+- [GitHub](https://github.com/thisispiyushdev): Piyush’s public repositories.
+- [LinkedIn](https://www.linkedin.com/in/piyush-989a3a322): Professional profile.
+- [Nexviqa](https://www.nexviqa.in/): Studio and client projects.
