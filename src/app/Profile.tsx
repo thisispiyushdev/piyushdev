@@ -34,6 +34,7 @@ import {
   SocialLinks,
 } from "../components/Brand";
 import Contributions from "../components/Contributions";
+import { whatsappUrl } from "../lib/whatsapp";
 import ContactForm from "../components/ContactForm";
 
 const tabs = ["About", "Projects", "Experience", "Skills", "Certifications"];
@@ -266,7 +267,6 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
                       {lines.join(" · ")}
                     </p>
                   ))}
-                  <p>Class X · Kendriya Vidyalaya, Pitampura · 90%</p>
                 </Row>
                 <Row title="Personal interests" icon={<Heart />}>
                   {tags(data.interests)}
@@ -411,6 +411,18 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
           <ContactForm />
         </dialog>
       </main>
+      <div className="quick-contact" role="group" aria-label="Quick contact">
+        <a href="mailto:piyush2005mh@gmail.com" aria-label="Email Piyush" title="Email Piyush">
+          <Mail size={22} aria-hidden="true" />
+        </a>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
+          aria-label="Chat with Piyush on WhatsApp" title="WhatsApp">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.5 3.5A11.85 11.85 0 0 0 1.9 17.8L.2 24l6.35-1.67A11.86 11.86 0 0 0 20.5 3.5Zm-8.4 18.1a9.8 9.8 0 0 1-5-1.36l-.36-.21-3.76.99 1-3.66-.23-.38a9.85 9.85 0 1 1 8.35 4.62Z" />
+            <path d="M8.5 6.4c-.3-.05-.8-.05-1.1.2-.6.5-1.35 1.4-1.35 2.8 0 1.6 1.2 3.2 1.5 3.6 1.8 2.5 4.1 4.2 7 4.8 1.4.3 3-.5 3.4-1.5.2-.5.3-1.2.15-1.4-.15-.2-2.7-1.5-3-1.5-.25 0-.4.1-.6.35l-1.1 1.3c-.2.2-.35.2-.7.05a8.9 8.9 0 0 1-4-3.5c-.15-.27-.07-.46.13-.67.25-.28.86-1 .94-1.3.05-.17-.02-.4-.1-.6L8.9 6.8c-.1-.25-.2-.37-.4-.4Z"/>
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }

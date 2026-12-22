@@ -956,3 +956,37 @@ html:has(dialog[open]) .pointer-ring {display:none}
     transition: none !important;
   }
 }
+
+.quick-contact {
+  position: fixed;
+  z-index: 5;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quick-contact a {
+  width: 48px;
+  height: 48px;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--bg);
+  background: var(--ink);
+  border: 1px solid #8884;
+  box-shadow: 0 4px 15px #0003;
+}
+.quick-contact a:last-child {
+  background: #18ae59;
+  color: white;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .quick-contact a:hover { transform: translateY(-3px); }
+}
+@media (max-width: 1550px) {
+  .theme { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .quick-contact { flex-direction: row; }
+}
+@media (max-width: 620px) {
+  .quick-contact a { width: 44px; height: 44px; }
+}

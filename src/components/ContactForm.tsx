@@ -4,8 +4,7 @@ import { useState, type FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
 import { SocialLinks } from "./Brand";
 
-const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/^\+/, "");
-const destination = number && /^[1-9]\d{7,14}$/.test(number) ? number : "918799702542";
+import { whatsappUrl } from "../lib/whatsapp";
 
 function openWhatsApp(form: HTMLFormElement) {
   const fields = new FormData(form);
@@ -13,7 +12,7 @@ function openWhatsApp(form: HTMLFormElement) {
     .map(key => String(fields.get(key) ?? "").trim())
     .filter(Boolean)
     .join("\n\n");
-  const url = new URL("https://wa.me/" + destination);
+  const url = new URL(whatsappUrl);
   if (draft) url.searchParams.set("text", draft);
   window.open(url.href, "_blank", "noopener,noreferrer");
 }
