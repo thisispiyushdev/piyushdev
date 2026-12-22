@@ -1,3 +1,4 @@
+import CustomCursor from "../components/CustomCursor";
 import { pageMetadata, photoUrl, site } from "./seo";
 import "./globals.css";
 import type { ReactNode } from "react";
@@ -34,13 +35,19 @@ const person = {
 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html:
+          'try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.dataset.theme="light"}catch{}'
+        }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
         />
         {children}
+        <CustomCursor />
       </body>
     </html>
   );

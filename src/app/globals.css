@@ -21,7 +21,7 @@ ul {
     Arial,
     sans-serif;
 }
-.dark {
+html:not([data-theme="light"]) .theme {
   --bg: #141517;
   --ink: #fafafa;
   --sub: #acb2b8;
@@ -447,8 +447,8 @@ textarea {
   height: 90%;
   border-radius: 8px;
 }
-.dark .tags .brand,
-.dark .meta .brand {
+html:not([data-theme="light"]) .theme .tags .brand,
+html:not([data-theme="light"]) .theme .meta .brand {
   background: white;
   border-radius: 4px;
   padding: 2px;
@@ -804,7 +804,7 @@ form small {
   border-radius: 2.5px;
   display: block;
 }
-.dark .heat {
+html:not([data-theme="light"]) .theme .heat {
   background: #30353b;
 }
 .heat[data-level="1"] {
@@ -819,16 +819,16 @@ form small {
 .heat[data-level="4"] {
   background: #216e39;
 }
-.dark .heat[data-level="1"] {
+html:not([data-theme="light"]) .theme .heat[data-level="1"] {
   background: #0e4429;
 }
-.dark .heat[data-level="2"] {
+html:not([data-theme="light"]) .theme .heat[data-level="2"] {
   background: #006d32;
 }
-.dark .heat[data-level="3"] {
+html:not([data-theme="light"]) .theme .heat[data-level="3"] {
   background: #26a641;
 }
-.dark .heat[data-level="4"] {
+html:not([data-theme="light"]) .theme .heat[data-level="4"] {
   background: #39d353;
 }
 .calendar .heat:hover {
@@ -905,5 +905,53 @@ form small {
   .activity-years {
     flex-direction: row;
     overflow: auto;
+  }
+}
+html:not([data-theme="light"]) {
+  color-scheme: dark;
+  background: #202124;
+}
+:focus-visible {
+  outline: 3px solid #4387e8;
+  outline-offset: 3px;
+}
+.pointer-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition: transform 85ms ease-out;
+}
+.pointer-ring::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid #ffffffb0;
+  border-radius: 50%;
+  transition: transform 160ms ease-out, background-color 160ms ease;
+}
+html[data-pointer="link"] .pointer-ring::before {
+  transform: translate(-50%, -50%) scale(1.38);
+  background: #ffffff25;
+  border-color: white;
+}
+html[data-pointer="pressed"] .pointer-ring::before {
+  transform: translate(-50%, -50%) scale(.72);
+}
+html[data-pointer] .theme,
+html[data-pointer] .theme :is(button, a, summary, .heat[title]) {
+  cursor: url("/cursor.svg") 8 8, auto;
+}
+html[data-pointer] dialog {cursor: auto}
+html[data-pointer] .theme dialog :is(button, a) {cursor: pointer}
+html:has(dialog[open]) .pointer-ring {display:none}
+@media (prefers-reduced-motion: reduce) {
+  .theme *, .theme *::before, .theme *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

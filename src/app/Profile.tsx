@@ -97,10 +97,10 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
       content.scrollIntoView({ block: "start" });
   }, [tab]);
   useEffect(() => {
-    setDark(sessionStorage.getItem("theme") === "dark");
+    setDark(document.documentElement.dataset.theme !== "light");
   }, []);
   const [filter, setFilter] = useState("All");
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const [copied, setCopied] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   async function share() {
@@ -113,7 +113,7 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
     }
   }
   return (
-    <div className={dark ? "theme dark" : "theme"}>
+    <div className="theme">
       <main>
         <div className="identity">
           <header>
@@ -124,7 +124,13 @@ export default function Profile({ tab = "About" }: { tab?: string }) {
               aria-pressed={dark}
               onClick={() => {
                 setDark(!dark);
-                sessionStorage.setItem("theme", dark ? "light" : "dark");
+                const theme = dark ? "light" : "dark";
+                  document.documentElement.dataset.theme = theme;
+                  try {
+                    localStorage.setItem("portfolio-theme", theme);
+                  } catch {
+                    // The toggle still works when browser storage is disabled.
+                  }
               }}
             >
               {dark ? <Sun /> : <Moon />}
